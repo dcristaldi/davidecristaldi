@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio di Davide Cristaldi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..700;1,400&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<style>
+/* Layout: a fixed index column on the left (name, bio, contacts, colour-keyed contents) and a scrolling column of work on the right; every kind of work has its own flat colour, used as a tag and a marker, never as a band. */
+:root {
+  --paper: #FAFAF7;
+  --card: #FFFFFF;
+  --ink: #141414;
+  --text: #33363A;
+  --muted: #74777B;
+  --rule: #E3E3DE;
+  --c1: #F2545B;   /* audio */
+  --c2: #F5BE45;   /* scrittura */
+  --c3: #10B39C;   /* ricerca */
+  --c4: #8E2C8A;   /* progetti */
+  --f: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-quote: "Newsreader", Georgia, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--text); font-family: var(--f); font-size: 17px; line-height: 1.6; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.page { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); min-height: 100vh; }
+
+/* Index column */
+.index { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 40px 36px; border-right: 1px solid var(--rule); background: var(--card); display: flex; flex-direction: column; gap: 28px; }
+.squares { display: flex; gap: 6px; }
+.squares i { width: 14px; height: 14px; display: block; }
+.index h1 { margin: 0; font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+.index h1 span { display: block; font-weight: 300; }
+.index .bio { margin: 0; font-size: 16px; line-height: 1.55; }
+.toc { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.toc a { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rule); text-decoration: none; font-weight: 500; font-size: 16px; }
+.toc a:hover { padding-left: 4px; }
+.toc i { width: 10px; height: 10px; flex: none; }
+.toc small { margin-left: auto; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.contact { font-size: 14.5px; line-height: 1.7; margin-top: auto; }
+.contact span { display: block; color: var(--muted); }
+.contact b { font-weight: 500; color: var(--ink); user-select: all; }
+.contact .links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+
+/* Main column */
+main { padding: 40px clamp(20px, 5vw, 72px) 64px; max-width: 980px; }
+section { padding: 24px 0 48px; scroll-margin-top: 16px; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+.sec-head .n { font-size: 15px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sec-head h2 { margin: 0; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.sec-intro { margin: -8px 0 26px; max-width: 36em; font-size: 19px; line-height: 1.5; color: var(--text); }
+
+.tag { display: inline-block; padding: 3px 9px 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); }
+.t1 { background: var(--c1); color: #fff; } .t2 { background: var(--c2); } .t3 { background: var(--c3); color: #fff; } .t4 { background: var(--c4); color: #fff; }
+
+/* Works */
+.works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.work { background: var(--card); border: 1px solid var(--rule); padding: 22px 24px 20px; display: flex; flex-direction: column; gap: 10px; position: relative; }
+.work::before { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 5px; background: var(--k); }
+.work .meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.work h3 { margin: 0; font-size: 22px; line-height: 1.22; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.work p { margin: 0; font-size: 16px; }
+.work .go { margin-top: auto; padding-top: 4px; font-size: 14.5px; font-weight: 600; }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.skill { padding: 20px 0 0; border-top: 3px solid var(--k); }
+.skill h3 { margin: 0 0 8px; font-size: 19px; font-weight: 600; color: var(--ink); }
+.skill p { margin: 0 0 10px; font-size: 16px; }
+.skill .tools { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.skill .tools li { font-size: 12.5px; padding: 2px 8px; border: 1px solid var(--rule); background: var(--card); color: var(--text); }
+
+/* Quotes */
+.quotes { display: grid; gap: 16px; }
+.quote { margin: 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 26px 28px; background: var(--k-soft); }
+.quote h3 { margin: 0; font-size: 15px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+.quote h3 a { display: inline-block; margin-top: 10px; font-size: 13.5px; font-weight: 500; }
+.quote blockquote { margin: 0; font-family: var(--f-quote); font-style: italic; font-size: 21px; line-height: 1.5; color: var(--ink); }
+.quote blockquote p { margin: 0 0 10px; }
+.quote blockquote p:last-child { margin: 0; }
+
+/* About */
+.about p { margin: 0 0 16px; max-width: 38em; }
+
+footer { padding-top: 24px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .index { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--rule); padding: 28px 20px; }
+  .contact { margin-top: 0; }
+  .works, .skills { grid-template-columns: minmax(0, 1fr); }
+  .quote { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <aside class="index">
+    <div class="squares" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i></div>
+    <h1>Davide <span>Cristaldi</span></h1>
+    <p class="bio">Scrivo, registro e studio. Un podcast dal 2018, una newsletter da un villaggio del Mozambico, due tesi tra lettere, giornalismo e neuroscienze cognitive.</p>
+    <nav aria-label="Sezioni">
+      <ul class="toc">
+        <li><a href="#lavori"><i style="background:var(--c1)"></i>Lavori<small>01</small></a></li>
+        <li><a href="#competenze"><i style="background:var(--c2)"></i>Cosa so fare<small>02</small></a></li>
+        <li><a href="#estratti"><i style="background:var(--c3)"></i>Da leggere<small>03</small></a></li>
+        <li><a href="#chi-sono"><i style="background:var(--c4)"></i>Chi sono<small>04</small></a></li>
+      </ul>
+    </nav>
+    <div class="contact">
+      <span>Email</span><b>davide.cristaldi@studenti.unimi.it</b>
+      <span>Telefono</span><b>+39 338 5259424</b>
+      <div class="links">
+        <a href="https://linktr.ee/concupio" target="_blank" rel="noopener">Link ai miei progetti ↗</a>
+        <a href="https://www.linkedin.com/in/davide-cristaldi" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <section id="lavori">
+      <div class="sec-head"><span class="n">01</span><h2>Lavori</h2></div>
+      <p class="sec-intro">Alcuni lavori, scritti e sonori, per farvi un'idea di come racconto e di come studio.</p>
+      <div class="works">
+        <div class="work" style="--k:var(--c1)">
+          <div class="meta"><span class="tag t1">Podcast</span>dal 2018</div>
+          <h3>Ogni Domenica Podcast</h3>
+          <p>Ideazione, conduzione e produzione. Cominciato come accompagnamento sonoro al mio blog, è diventato la mia forma principale di racconto.</p>
+          <a class="go" href="https://open.spotify.com/show/5q6Q8d3nmNlroVwO4aoFDn" target="_blank" rel="noopener">Ascolta su Spotify ↗</a>
+        </div>
+        <div class="work" style="--k:var(--c2)">
+          <div class="meta"><span class="tag t2">Newsletter</span>2025–2026</div>
+          <h3>Report da Mafuiane</h3>
+          <p>Racconti dal villaggio in Mozambico dove ho fondato una biblioteca. Tra i pezzi: «Entrare nella squadra di calcio di Mafuiane» e «Curandeiro, prendersi cura degli oggetti, chapa».</p>
+          <a class="go" href="https://mafuiane.substack.com/" target="_blank" rel="noopener">Leggi su Substack ↗</a>
+        </div>
+        <div class="work" style="--k:var(--c1)">
+          <div class="meta"><span class="tag t1">Reportage sonori</span>2026</div>
+          <h3>Quattro reportage da ascoltare</h3>
+          <p>Le mie proposte di serie audio, nella versione pensata per una produzione podcast.</p>
+          <a class="go" href="https://claude.ai/artifact/NzkHDznVYtHseQ9oWJPdv4" target="_blank" rel="noopener">Apri i pitch ↗</a>
+        </div>
+        <div class="work" style="--k:var(--c2)">
+          <div class="meta"><span class="tag t2">Tesi triennale</span>Bologna, 2022</div>
+          <h3>Il Caffè e Il Post, due “giornali elitari per maggioranze”</h3>
+          <p>Per una democratizzazione della cultura in Italia: un confronto tra la rivista dei fratelli Verri e il giornale online.</p>
+          <a class="go" href="https://drive.google.com/file/d/1o3F9N5HM43SbnnbFpdMU4mbJvDfrQcDu/view?usp=drive_link" target="_blank" rel="noopener">Leggi la tesi ↗</a>
+        </div>
+        <div class="work" style="--k:var(--c3)">
+          <div class="meta"><span class="tag t3">Tesi magistrale</span>Milano, 2026</div>
+          <h3>Is Peripersonal Space modulated by Acting Together?</h3>
+          <p>Un esperimento comportamentale di neuroscienze cognitive, svolto al Cognition in Action Lab dell'Università di Milano.</p>
+          <a class="go" href="https://drive.google.com/file/d/1OXnw9k7IBdRmXU3fycZEkOUTP9LJcUQk/view?usp=drive_link" target="_blank" rel="noopener">Leggi la tesi ↗</a>
+        </div>
+        <div class="work" style="--k:var(--c4)">
+          <div class="meta"><span class="tag t4">Ricerca sul campo</span>2025</div>
+          <h3>Studio dei bisogni di Mafuiane</h3>
+          <p>Una ricerca sulla realtà sociale del villaggio, realizzata per orientare le attività della biblioteca.</p>
+          <a class="go" href="https://docs.google.com/document/d/1U55iyJmw4QtrvnhX3CIZIF5Q44T7ATqD0dCnTQRgzac/edit?tab=t.0#heading=h.isat79wnntvw" target="_blank" rel="noopener">Leggi lo studio ↗</a>
+        </div>
+        <div class="work" style="--k:var(--c2)">
+          <div class="meta"><span class="tag t2">Articolo</span>Il Post, 2020</div>
+          <h3>Per Il Post, sulla Cambogia e i turisti nel primo lockdown</h3>
+          <p>Come la Cambogia, che aveva promesso cure gratuite ai visitatori stranieri, è passata a chiedere ai turisti un deposito, un'assicurazione e un test negativo.</p>
+          <a class="go" href="https://www.ilpost.it/2020/07/12/cambogia-turisti-deposito-tampone-coronavirus/" target="_blank" rel="noopener">Leggi sul Post ↗</a>
+        </div>
+        <div class="work" style="--k:var(--c2)">
+          <div class="meta"><span class="tag t2">Articolo</span>Sorgenia UP, 2022</div>
+          <h3>Per Sorgenia UP, comprare usato</h3>
+          <p>Un ritratto di Marzia, appassionata di second-hand: perché comprare usato conviene al portafoglio e all'ambiente.</p>
+          <a class="go" href="https://up.sorgenia.it/storie-virtuose-comprare-usato-con-marzia/" target="_blank" rel="noopener">Leggi su Sorgenia UP ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="competenze">
+      <div class="sec-head"><span class="n">02</span><h2>Cosa so fare</h2></div>
+      <p class="sec-intro">Le competenze che porterei in una redazione o in un ufficio comunicazione.</p>
+      <div class="skills">
+        <div class="skill" style="--k:var(--c2)">
+          <h3>Cura dei testi e scrittura</h3>
+          <p>Scrivo dal 2016: un blog personale, <a href="https://up.sorgenia.it/storie-virtuose-comprare-usato-con-marzia/" target="_blank" rel="noopener">articoli</a> e rassegne stampa per Gnoti Lab, la newsletter <a href="https://mafuiane.substack.com/" target="_blank" rel="noopener"><em>Report da Mafuiane</em></a>, due tesi. Mi sono formato nei workshop di giornalismo del Post e di Internazionale.</p>
+          <ul class="tools"><li>Revisione</li><li>Scrittura giornalistica e divulgativa</li><li>Scrittura scientifica</li></ul>
+        </div>
+        <div class="skill" style="--k:var(--c1)">
+          <h3>Audio e video</h3>
+          <p>Dal 2018 ideo, conduco e monto da solo <a href="https://open.spotify.com/show/5q6Q8d3nmNlroVwO4aoFDn" target="_blank" rel="noopener"><em>Ogni Domenica Podcast</em></a>. Registro dal campo e curo il montaggio fino alla pubblicazione.</p>
+          <ul class="tools"><li>Logic Pro</li><li>Final Cut Pro</li><li>Zoom H5 Handy Recorder</li><li>YouTube</li></ul>
+        </div>
+        <div class="skill" style="--k:var(--c3)">
+          <h3>Comunicazione digitale</h3>
+          <p>Ho gestito la comunicazione della Biblioteca de Mafuiane, compresi una raccolta fondi online e una lista di libri da donare, e scrivo newsletter su Substack.</p>
+          <ul class="tools"><li>WordPress</li><li>Substack</li><li>Canva</li><li>Social media</li><li>Google Workspace</li><li>Office</li></ul>
+        </div>
+        <div class="skill" style="--k:var(--c4)">
+          <h3>Progetti e attività culturali</h3>
+          <p>Ho fondato e coordinato una biblioteca in Mozambico: dieci giovani volontari del villaggio, un fondo di più di 500 libri, corsi e attività culturali, fino alla gestione autonoma da parte dei volontari.</p>
+          <ul class="tools"><li>Progettazione</li><li>Coordinamento di gruppi</li><li>Fundraising</li><li>Studio dei bisogni</li></ul>
+        </div>
+        <div class="skill" style="--k:var(--ink)">
+          <h3>Lingue</h3>
+          <p>Italiano madrelingua, inglese C1, portoghese B2, spagnolo B1.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="estratti">
+      <div class="sec-head"><span class="n">03</span><h2>Da leggere</h2></div>
+      <p class="sec-intro">Tre brevi passaggi dalla newsletter <em>Report da Mafuiane</em>.</p>
+      <div class="quotes">
+        <figure class="quote" style="--k-soft:#FDE6E7">
+          <h3>Entrare nella squadra di calcio di Mafuiane<br><a href="https://mafuiane.substack.com/" target="_blank" rel="noopener">Leggi su Substack ↗</a></h3>
+          <blockquote><p>Aiuta ma non annulla la differenza, perché anche se io non ho un iPhone, il mio vecchio oppo è comunque dieci volte più costoso dei loro simil-Nokia cinesi a tasti, e i miei scarpini sono nuovi e non rattoppati con il filo.</p><p>È la grande sfida di qua: fare sì che il comportarsi da pari vinca persino l'incancellabile diseguaglianza materiale.</p></blockquote>
+        </figure>
+        <figure class="quote" style="--k-soft:#FDF1D6">
+          <h3>Curandeiro, prendersi cura degli oggetti, chapa<br><a href="https://mafuiane.substack.com/" target="_blank" rel="noopener">Leggi su Substack ↗</a></h3>
+          <blockquote><p>Naturalmente questo modo di fare, questo mondo, forse questa mentalità, potrebbe essere detto raffazzonato e basta. Ma io credo che ci sia dentro una capacità di fare, di arrivare, con quel che si ha, quando quel che si ha è poco è vecchio e soldi non ce ne sono.</p><p>Conta arrivare, conta spostarsi, conta spendere il meno possibile, non la comodità, non la puntualità, non l'estetica.</p></blockquote>
+        </figure>
+        <figure class="quote" style="--k-soft:#DDF3EF">
+          <h3>Perché una biblioteca<br><a href="https://mafuiane.substack.com/" target="_blank" rel="noopener">Leggi su Substack ↗</a></h3>
+          <blockquote><p>Dici: la gente a malapena mette insieme il pranzo e la cena e tu pensi a prestare libri? Non è un po' fuori luogo? Secondo me no: io sono convinto che la conoscenza, la cultura, migliorino la vita delle persone, e in modi profondi e duraturi.</p></blockquote>
+        </figure>
+      </div>
+    </section>
+
+    <section id="chi-sono" class="about">
+      <div class="sec-head"><span class="n">04</span><h2>Chi sono</h2></div>
+      <p>Mi chiamo Davide Cristaldi, ho 27 anni e vivo a Roma. Ho seguito un percorso di studi multidisciplinare: la laurea in Lettere moderne a Bologna e la magistrale con lode in Analytic Philosophy and Neuroscience alla Statale di Milano, nel curriculum “Reasoning, Analysis and Modelling”, con un'esperienza nel laboratorio di neuroscienze cognitive.</p>
+      <p>Mi sono formato nei workshop di giornalismo del Post e di Internazionale e ho scritto come collaboratore per una rivista online di temi ambientali. Nell'ultimo anno ho fondato e coordinato la Biblioteca de Mafuiane, in Mozambico, con il Servizio Civile Universale.</p>
+    </section>
+
+    <footer><span>Davide Cristaldi · Roma</span><span>Portfolio, 2026</span></footer>
+  </main>
+</div>
+</body>
+</html>
